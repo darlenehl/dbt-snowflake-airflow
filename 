@@ -1,0 +1,41 @@
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/example/my_first_dbt_model.sql', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/.gitignore b/.gitignore[m
+[1mindex 8b64b80..898fdca 100644[m
+[1m--- a/.gitignore[m
+[1m+++ b/.gitignore[m
+[36m@@ -15,4 +15,5 @@[m [m__pycache__/[m
+ .DS_Store[m
+ [m
+ # VS Code (optional)[m
+[31m-.vscode/settings.json[m
+\ No newline at end of file[m
+[32m+[m[32m.vscode/settings.json[m
+[32m+[m[32mdbt_internal_packages/[m
+[1mdiff --git a/dbt_project.yml b/dbt_project.yml[m
+[1mindex 806b17c..6bd67c6 100644[m
+[1m--- a/dbt_project.yml[m
+[1m+++ b/dbt_project.yml[m
+[36m@@ -34,3 +34,9 @@[m [mmodels:[m
+     # Config indicated by + and applies to all files under models/example/[m
+     example:[m
+       +materialized: view[m
+[32m+[m[32m    staging:[m
+[32m+[m[32m      +materialized: view[m
+[32m+[m[32m      +snowflake_warehouse: dbt_wh[m
+[32m+[m[32m    marts:[m
+[32m+[m[32m      +materialized: table[m
+[32m+[m[32m      +snowflake_warehouse: dbt_wh[m
+[1mdiff --git a/models/example/my_first_dbt_model.sql b/models/example/my_first_dbt_model.sql[m
+[1mindex f31a12d..59b937e 100644[m
+[1m--- a/models/example/my_first_dbt_model.sql[m
+[1m+++ b/models/example/my_first_dbt_model.sql[m
+[36m@@ -13,7 +13,7 @@[m [mwith source_data as ([m
+ [m
+     select 1 as id[m
+     union all[m
+[31m-    select null as id[m
+[32m+[m[32m    select 0 as id[m
+ [m
+ )[m
+ [m
